@@ -12,6 +12,7 @@ This is suitable for a small beta with delays and usage limits. Render sleeps af
 4. Enter both connection strings in Render. DATABASE_URL is pooled for app traffic. DATABASE_URL_UNPOOLED is direct for migrations. Render generates SECRET_KEY_BASE once. Keep this value stable across deploys.
 5. Deploy and check /health/ready. The start script runs migrations before starting the server. A failed migration prevents startup.
 6. Open the app and create a test account. Add a contact and a paused reminder. Restart the web service and confirm both records remain.
+7. In GitHub, open Settings, Applications, Render, Configure and add this repository. Without it Render can still deploy by hand because the repository is public, but merges to main never deploy by themselves.
 
 Render supplies the default public address through RENDER_EXTERNAL_URL. Set APP_URL to your trusted HTTPS origin if you add a custom domain. Never use a PR preview address for password resets.
 
